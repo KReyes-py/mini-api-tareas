@@ -16,14 +16,12 @@
         <h2>Kennan Aprendiendo</h2>
         <div id="lista-tareas">Cargando...</div>
     </div>
-
     <script>
-        // Esta es la magia: "fetch" pide los datos a tu servidor de Node
         fetch('http://localhost:3000/tasks')
             .then(res => res.json())
             .then(data => {
                 const lista = document.getElementById('lista-tareas');
-                lista.innerHTML = ''; // Limpiamos el cargando
+                lista.innerHTML = ''; 
                 data.forEach(tarea => {
                     lista.innerHTML += `
                         <div class="tarea">

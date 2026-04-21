@@ -3,7 +3,7 @@ const app = express();
 const PORT = 3000;
 const cors = require('cors');
 
-app.use(cors()); // Esto permite que tu HTML hable con tu servidor
+app.use(cors()); 
 app.use(express.json());
 
 // Base de datos en memoria
@@ -12,12 +12,10 @@ let tareas = [
     { id: 2, titulo: 'Construir mi primera API', completada: false }
 ];
 
-// 1. OBTENER TODAS LAS TAREAS
 app.get('/tasks', (req, res) => {
     res.json(tareas);
 });
 
-// 2. CREAR UNA TAREA
 app.post('/tasks', (req, res) => {
     if (!req.body.titulo) {
         return res.status(400).json({ mensaje: "El título es obligatorio" });
@@ -32,7 +30,6 @@ app.post('/tasks', (req, res) => {
     res.status(201).json(nuevaTarea);
 });
 
-// 3. ACTUALIZAR UNA TAREA
 app.put('/tasks/:id', (req, res) => {
     const id = parseInt(req.params.id);
     const index = tareas.findIndex(t => t.id === id);
@@ -46,7 +43,6 @@ app.put('/tasks/:id', (req, res) => {
     }
 });
 
-// 4. ELIMINAR UNA TAREA
 app.delete('/tasks/:id', (req, res) => {
     const id = parseInt(req.params.id);
     const existe = tareas.some(t => t.id === id);
